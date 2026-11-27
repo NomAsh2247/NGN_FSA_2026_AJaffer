@@ -1,0 +1,184 @@
+{
+  "info": {
+    "name": "NGN580S FSA - independent ODL verification (read-only)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Read-only GETs that independently verify what odl_te_console.py shows. Set odl_url, odl_user, odl_pass in Postman environment. No credentials are stored here. Default odl_url matches the address shown in the report screenshots (IP address & port 127.0.0.1:8181)."
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{odl_user}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{odl_pass}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "odl_url",
+      "value": "http://127.0.0.1:8181"
+    },
+    {
+      "key": "odl_user",
+      "value": ""
+    },
+    {
+      "key": "odl_pass",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1 Controller reachable",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/yang-data+json"
+          }
+        ],
+        "url": {
+          "raw": "{{odl_url}}/rests/data/ietf-restconf-monitoring:restconf-state/capabilities",
+          "host": [
+            "{{odl_url}}"
+          ],
+          "path": [
+            "rests",
+            "data",
+            "ietf-restconf-monitoring:restconf-state",
+            "capabilities"
+          ]
+        },
+        "description": "Sign-in check used by odl_te_console.py. Expect 200."
+      }
+    },
+    {
+      "name": "2 BGP session state",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/yang-data+json"
+          }
+        ],
+        "url": {
+          "raw": "{{odl_url}}/rests/data/openconfig-network-instance:network-instances/network-instance=global-bgp/protocols",
+          "host": [
+            "{{odl_url}}"
+          ],
+          "path": [
+            "rests",
+            "data",
+            "openconfig-network-instance:network-instances",
+            "network-instance=global-bgp",
+            "protocols"
+          ]
+        },
+        "description": "BGP neighbour 192.168.52.4 session-state and LINKSTATE afi-safi."
+      }
+    },
+    {
+      "name": "3 BGP-LS loc-rib (links, capacities)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/yang-data+json"
+          }
+        ],
+        "url": {
+          "raw": "{{odl_url}}/rests/data/bgp-rib:bgp-rib/rib=project-1569/loc-rib?content=nonconfig",
+          "host": [
+            "{{odl_url}}"
+          ],
+          "path": [
+            "rests",
+            "data",
+            "bgp-rib:bgp-rib",
+            "rib=project-1569",
+            "loc-rib"
+          ],
+          "query": [
+            {
+              "key": "content",
+              "value": "nonconfig"
+            }
+          ]
+        },
+        "description": "OBSERVED link capacities, unreserved bandwidth and metrics (base64 float32, bytes/s)."
+      }
+    },
+    {
+      "name": "4 PCEP topology (all PCCs and LSPs)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/yang-data+json"
+          }
+        ],
+        "url": {
+          "raw": "{{odl_url}}/rests/data/network-topology:network-topology/topology=pcep-topology?content=nonconfig",
+          "host": [
+            "{{odl_url}}"
+          ],
+          "path": [
+            "rests",
+            "data",
+            "network-topology:network-topology",
+            "topology=pcep-topology"
+          ],
+          "query": [
+            {
+              "key": "content",
+              "value": "nonconfig"
+            }
+          ]
+        },
+        "description": "Operational reported-lsp entries: name, plsp-id, operational state, ERO, bandwidth. Use after create/delete to verify independently of the app."
+      }
+    },
+    {
+      "name": "5 One router's LSPs (R1)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/yang-data+json"
+          }
+        ],
+        "url": {
+          "raw": "{{odl_url}}/rests/data/network-topology:network-topology/topology=pcep-topology/node=pcc%3A%2F%2F10.15.69.1?content=nonconfig",
+          "host": [
+            "{{odl_url}}"
+          ],
+          "path": [
+            "rests",
+            "data",
+            "network-topology:network-topology",
+            "topology=pcep-topology",
+            "node=pcc%3A%2F%2F10.15.69.1"
+          ],
+          "query": [
+            {
+              "key": "content",
+              "value": "nonconfig"
+            }
+          ]
+        },
+        "description": "Same request as report Figures 16, 22, 23: reported-lsp list for R1 (name, plsp-id, tunnel-id, operational, ERO, bandwidth). Change 10.15.69.1 for R2/R3."
+      }
+    }
+  ]
+}

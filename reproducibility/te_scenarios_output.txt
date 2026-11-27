@@ -1,0 +1,19 @@
+Warning >= 60%, congested >= 90% of reservable bandwidth   [COMPUTED]
+
+T1: Baseline, no LSP reservations  (demand 569 kbps)
+  path                 cost bottleneck    headroom  peak util  verdict
+  direct (R1-R3)          1      R1-R3      1 Mbps    56.900%  acceptable
+  transit (R1-R2-R3)      2      R1-R2      1 Gbps     0.057%  acceptable
+  chosen: direct (R1-R3)
+
+T2/T3: Congestion: demand raised to 1569 kbps  (demand 1.569 Mbps)
+  path                 cost bottleneck    headroom  peak util  verdict
+  direct (R1-R3)          1      R1-R3      1 Mbps   156.900%  CONGESTED / does not fit
+  transit (R1-R2-R3)      2      R1-R2      1 Gbps     0.157%  acceptable
+  chosen: transit (R1-R2-R3)
+
+T3b: Same demand with LSP-1569-2 (500 Mbps) already on R1-R2-R3 (Fig 4)  (demand 1.569 Mbps)
+  path                 cost bottleneck    headroom  peak util  verdict
+  direct (R1-R3)          1      R1-R3      1 Mbps   156.900%  CONGESTED / does not fit
+  transit (R1-R2-R3)      2      R1-R2    500 Mbps    50.157%  acceptable
+  chosen: transit (R1-R2-R3)

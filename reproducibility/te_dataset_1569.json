@@ -1,0 +1,64 @@
+{
+  "_note": "OBSERVED link data read from OpenDaylight BGP-LS (loc-rib, rib=project-1569) via odl_te_console.py; see report Figures 1, 4, 5, 6. Capacities in bits/s. Demands are student-derived inputs (see report 1.2).",
+  "threshold_pct": 90,
+  "links": [
+    {
+      "id": "R1-R2",
+      "from": "R1",
+      "to": "R2",
+      "capacity_bps": 1000000000,
+      "te_metric": 1,
+      "reserved_bps": 0
+    },
+    {
+      "id": "R2-R3",
+      "from": "R2",
+      "to": "R3",
+      "capacity_bps": 1000000000,
+      "te_metric": 1,
+      "reserved_bps": 0
+    },
+    {
+      "id": "R1-R3",
+      "from": "R1",
+      "to": "R3",
+      "capacity_bps": 1000000,
+      "te_metric": 1,
+      "reserved_bps": 0
+    }
+  ],
+  "paths": {
+    "direct (R1-R3)": [
+      "R1-R3"
+    ],
+    "transit (R1-R2-R3)": [
+      "R1-R2",
+      "R2-R3"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "T1",
+      "name": "Baseline, no LSP reservations",
+      "demand_bps": 569000,
+      "reserved_bps": {}
+    },
+    {
+      "id": "T2/T3",
+      "name": "Congestion: demand raised to 1569 kbps",
+      "demand_bps": 1569000,
+      "reserved_bps": {}
+    },
+    {
+      "id": "T3b",
+      "name": "Same demand with LSP-1569-2 (500 Mbps) already on R1-R2-R3 (Fig 4)",
+      "demand_bps": 1569000,
+      "reserved_bps": {
+        "R1-R2": 500000000,
+        "R2-R3": 500000000
+      }
+    }
+  ],
+  "warning_pct": 60,
+  "_thresholds": "warning >=60% and congested >=90% of reservable bandwidth: the same bands odl_te_console.py uses in its link details (info_link: good <60, warn >=60, bad >=90)."
+}
