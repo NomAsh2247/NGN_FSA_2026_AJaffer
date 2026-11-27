@@ -15,8 +15,6 @@ The repository has two scripts:
 | `odl_te_console.py` | the console (a tkinter GUI) |
 | `mock_odl.py` | a small fake ODL with a built-in sample network, for trying the console without a lab |
 
-> If your copy of the console is named differently (for example `odl_te_console1.py`), use that name in the commands below.
-
 ---
 
 ## Requirements
@@ -31,7 +29,7 @@ The repository has two scripts:
 
 `mock_odl.py` needs only the Python standard library.
 
-The console expects these names in ODL. They are constants near the top of the script, so you can change them if your setup differs:
+The console expects these names in ODL. They are constants near the top of the script, so change them if needed:
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -114,7 +112,7 @@ All three are created next to the script unless you override the path.
 
 ### Using it
 
-- **Map:** drag a router to move it. **Show network load** colours links by their reserved share of reservable bandwidth. Click a router, link or LSP for details. **Sync now** reads ODL immediately, and **Auto-sync** repeats it every 60 s.
+- **Map:** drag a router to move it. **Show network load** colours links by their reserved share of reservable bandwidth. Click a router, link or LSP for details. **Sync now** reads ODL immediately, and **Auto-sync** repeats it every 60 s. _(It may be necessary to resize the layout window if it has been pushed to the side upon launch. Simply drag the pane from the very left to do so)_
 - **New LSP:** in the **Pathing** pane pick a head-end (or click a router), click links to extend the path hop by hop, enter a name and bandwidth in Mbps, and press **Create LSP**. Names may use letters, digits, `_`, `-` and `.`, up to 48 characters. **Undo last hop** and **Clear path** fix mistakes.
 - **Edit / delete:** select an LSP in the **LSPs** pane, then **Edit LSP** or **Delete LSP**. An update cannot change the destination.
 - **Limits that come from PCEP, not the tool:**
@@ -181,7 +179,7 @@ Every link has IGP metric and TE metric 1. The R1–R3 link is deliberately tiny
 - R2: `10.1.2.0/30`, `10.2.3.0/30`, `10.15.69.2/32`
 - R3: `10.2.3.0/30`, `10.3.1.0/30`, `10.15.69.3/32`
 
-**One pre-existing LSP.**
+**One pre-existing LSP in the mock.**
 
 | Field | Value |
 |---|---|
